@@ -26,6 +26,9 @@ fn the_header_is_up_to_date() {
         return;
     }
     let current = std::fs::read_to_string(&path).unwrap_or_default().replace("\r\n", "\n");
+    if current != header {
+        let _ = std::fs::write("/tmp/ferroui-capi-generated-a.h", &header);
+    }
     assert!(
         current == header,
         "include/ferroui.h is not the header of the sources: write it again with \
